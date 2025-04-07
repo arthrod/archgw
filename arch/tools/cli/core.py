@@ -14,6 +14,7 @@ from cli.consts import (
 )
 from huggingface_hub import snapshot_download
 from dotenv import dotenv_values
+from security import safe_command
 
 
 log = getLogger(__name__)
@@ -67,8 +68,7 @@ def stream_gateway_logs(follow):
         options.append("-f")
     try:
         # Run `docker-compose logs` to stream logs from the gateway service
-        subprocess.run(
-            options,
+        safe_command.run(subprocess.run, options,
             check=True,
             stdout=sys.stdout,
             stderr=sys.stderr,
@@ -89,8 +89,7 @@ def stream_model_server_logs(follow):
         stream_command.append("-f")
 
     stream_command.append(log_file_expanded)
-    subprocess.run(
-        stream_command,
+    safe_command.run(subprocess.run, stream_command,
         check=True,
         stdout=sys.stdout,
         stderr=sys.stderr,
@@ -109,8 +108,7 @@ def stream_access_logs(follow):
         stream_command.append("-f")
 
     stream_command.extend(log_files)
-    subprocess.run(
-        stream_command,
+    safe_command.run(subprocess.run, stream_command,
         check=True,
         stdout=sys.stdout,
         stderr=sys.stderr,
