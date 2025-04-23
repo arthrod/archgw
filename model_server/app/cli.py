@@ -7,6 +7,7 @@ import psutil
 import tempfile
 import subprocess
 import logging
+from security import safe_requests
 
 
 def get_version():
@@ -82,7 +83,7 @@ def wait_for_health_check(url, timeout=300):
     start_time = time.time()
     while time.time() - start_time < timeout:
         try:
-            response = requests.get(url)
+            response = safe_requests.get(url)
             if response.status_code == 200:
                 return True
         except requests.ConnectionError:
