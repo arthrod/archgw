@@ -82,7 +82,7 @@ def wait_for_health_check(url, timeout=300):
     start_time = time.time()
     while time.time() - start_time < timeout:
         try:
-            response = requests.get(url)
+            response = requests.get(url, timeout=60)
             if response.status_code == 200:
                 return True
         except requests.ConnectionError:

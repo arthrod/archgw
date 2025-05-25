@@ -27,7 +27,7 @@ def test_prompt_gateway(stream):
         ],
         "stream": stream,
     }
-    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream)
+    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream, timeout=60)
     assert response.status_code == 200
     if stream:
         chunks = get_data_chunks(response, n=20)
@@ -93,7 +93,7 @@ def test_prompt_gateway_arch_direct_response(stream):
         ],
         "stream": stream,
     }
-    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream)
+    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream, timeout=60)
     assert response.status_code == 200
     if stream:
         chunks = get_data_chunks(response, n=3)
@@ -134,7 +134,7 @@ def test_prompt_gateway_param_gathering(stream):
         ],
         "stream": stream,
     }
-    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream)
+    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream, timeout=60)
     assert response.status_code == 200
     if stream:
         chunks = get_data_chunks(response, n=3)
@@ -182,7 +182,7 @@ def test_prompt_gateway_param_tool_call(stream):
         ],
         "stream": stream,
     }
-    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream)
+    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream, timeout=60)
     assert response.status_code == 200
     if stream:
         chunks = get_data_chunks(response, n=20)
@@ -248,7 +248,7 @@ def test_prompt_gateway_default_target(stream):
         ],
         "stream": stream,
     }
-    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream)
+    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream, timeout=60)
     assert response.status_code == 200
     if stream:
         chunks = get_data_chunks(response, n=3)
@@ -285,7 +285,7 @@ def test_prompt_gateway_prompt_guard_jailbreak(stream):
         ],
         "stream": stream,
     }
-    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream)
+    response = requests.post(PROMPT_GATEWAY_ENDPOINT, json=body, stream=stream, timeout=60)
     assert response.status_code == 200
 
     if stream:

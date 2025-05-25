@@ -23,8 +23,8 @@ def test_hello_llm_gateway_llm(stream, provider_hint):
     if provider_hint:
         headers["x-arch-llm-provider-hint"] = provider_hint
     response = requests.post(
-        LLM_GATEWAY_ENDPOINT, json=body, stream=stream, headers=headers
-    )
+        LLM_GATEWAY_ENDPOINT, json=body, stream=stream, headers=headers, 
+    timeout=60)
     assert response.status_code == 200
     if stream:
         chunks = get_data_chunks(response)
