@@ -1,10 +1,10 @@
 import pandas as pd
-import random
 from datetime import datetime, timedelta, timezone
 import re
 import logging
 from dateparser import parse
 import sqlite3
+import secrets
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
@@ -66,13 +66,13 @@ def convert_to_ago_format(expression):
 # Function to generate random MAC addresses
 def random_mac():
     return "AA:BB:CC:DD:EE:" + ":".join(
-        [f"{random.randint(0, 255):02X}" for _ in range(2)]
+        [f"{secrets.SystemRandom().randint(0, 255):02X}" for _ in range(2)]
     )
 
 
 # Function to generate random IP addresses
 def random_ip():
-    return f"{random.randint(1, 255)}.{random.randint(1, 255)}.{random.randint(1, 255)}.{random.randint(1, 255)}"
+    return f"{secrets.SystemRandom().randint(1, 255)}.{secrets.SystemRandom().randint(1, 255)}.{secrets.SystemRandom().randint(1, 255)}.{secrets.SystemRandom().randint(1, 255)}"
 
 
 # Generate synthetic data for the device table
@@ -86,9 +86,9 @@ def generate_device_data(
         "hostname": [f"switch{i+1}" for i in range(n)],
         "osversion": [f"v{i+1}" for i in range(n)],
         "layer": ["L2" if i % 2 == 0 else "L3" for i in range(n)],
-        "region": [random.choice(["US", "EU", "ASIA"]) for _ in range(n)],
+        "region": [secrets.choice(["US", "EU", "ASIA"]) for _ in range(n)],
         "uptime": [
-            f"{random.randint(0, 10)} days {random.randint(0, 23)}:{random.randint(0, 59)}:{random.randint(0, 59)}"
+            f"{secrets.SystemRandom().randint(0, 10)} days {secrets.SystemRandom().randint(0, 23)}:{secrets.SystemRandom().randint(0, 59)}:{secrets.SystemRandom().randint(0, 59)}"
             for _ in range(n)
         ],
         "device_mac_address": [random_mac() for _ in range(n)],
@@ -102,17 +102,17 @@ def generate_device_data(
 def generate_interface_stats_data(conn, device_df, n=1000):
     interface_stats_data = []
     for _ in range(n):
-        device_mac = random.choice(device_df["device_mac_address"])
-        ifname = random.choice(["eth0", "eth1", "eth2", "eth3"])
+        device_mac = secrets.choice(device_df["device_mac_address"])
+        ifname = secrets.choice(["eth0", "eth1", "eth2", "eth3"])
         time = datetime.now(timezone.utc) - timedelta(
-            minutes=random.randint(0, 1440 * 5)
+            minutes=secrets.SystemRandom().randint(0, 1440 * 5)
         )  # random timestamps in the past 5 day
-        in_discards = random.randint(0, 1000)
-        in_errors = random.randint(0, 500)
-        out_discards = random.randint(0, 800)
-        out_errors = random.randint(0, 400)
-        in_octets = random.randint(1000, 100000)
-        out_octets = random.randint(1000, 100000)
+        in_discards = secrets.SystemRandom().randint(0, 1000)
+        in_errors = secrets.SystemRandom().randint(0, 500)
+        out_discards = secrets.SystemRandom().randint(0, 800)
+        out_errors = secrets.SystemRandom().randint(0, 400)
+        in_octets = secrets.SystemRandom().randint(1000, 100000)
+        out_octets = secrets.SystemRandom().randint(1000, 100000)
 
         interface_stats_data.append(
             {
@@ -136,24 +136,24 @@ def generate_interface_stats_data(conn, device_df, n=1000):
 def generate_flow_data(conn, device_df, n=1000):
     flow_data = []
     for _ in range(n):
-        sampler_address = random.choice(device_df["switchip"])
-        proto = random.choice(["TCP", "UDP"])
+        sampler_address = secrets.choice(device_df["switchip"])
+        proto = secrets.choice(["TCP", "UDP"])
         src_addr = random_ip()
         dst_addr = random_ip()
-        src_port = random.randint(1024, 65535)
-        dst_port = random.randint(1024, 65535)
-        in_if = random.randint(1, 10)
-        out_if = random.randint(1, 10)
+        src_port = secrets.SystemRandom().randint(1024, 65535)
+        dst_port = secrets.SystemRandom().randint(1024, 65535)
+        in_if = secrets.SystemRandom().randint(1, 10)
+        out_if = secrets.SystemRandom().randint(1, 10)
         flow_start = int(
-            (datetime.now() - timedelta(days=random.randint(1, 30))).timestamp()
+            (datetime.now() - timedelta(days=secrets.SystemRandom().randint(1, 30))).timestamp()
         )
         flow_end = int(
-            (datetime.now() - timedelta(days=random.randint(1, 30))).timestamp()
+            (datetime.now() - timedelta(days=secrets.SystemRandom().randint(1, 30))).timestamp()
         )
-        bytes_transferred = random.randint(1000, 100000)
-        packets = random.randint(1, 1000)
+        bytes_transferred = secrets.SystemRandom().randint(1000, 100000)
+        packets = secrets.SystemRandom().randint(1, 1000)
         flow_time = datetime.now(timezone.utc) - timedelta(
-            minutes=random.randint(0, 1440 * 5)
+            minutes=secrets.SystemRandom().randint(0, 1440 * 5)
         )  # random flow time
 
         flow_data.append(

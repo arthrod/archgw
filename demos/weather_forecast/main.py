@@ -1,6 +1,5 @@
 import json
 import os
-import random
 from fastapi import FastAPI, Response
 from datetime import datetime, date, timedelta, timezone
 import logging
@@ -11,6 +10,7 @@ from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from opentelemetry.sdk.resources import Resource
+import secrets
 
 
 resource = Resource.create(
@@ -55,8 +55,8 @@ async def weather(req: WeatherRequest, res: Response):
         "units": req.units,
     }
     for i in range(req.days):
-        min_temp = random.randrange(50, 90)
-        max_temp = random.randrange(min_temp + 5, min_temp + 20)
+        min_temp = secrets.SystemRandom().randrange(50, 90)
+        max_temp = secrets.SystemRandom().randrange(min_temp + 5, min_temp + 20)
         if req.units.lower() == "celsius" or req.units.lower() == "c":
             min_temp = (min_temp - 32) * 5.0 / 9.0
             max_temp = (max_temp - 32) * 5.0 / 9.0

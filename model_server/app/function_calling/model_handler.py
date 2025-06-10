@@ -1,7 +1,7 @@
 import json
-import random
 
 from typing import Any, Dict, List
+import secrets
 
 
 ARCH_FUNCTION_CALLING_TASK_PROMPT = """
@@ -85,7 +85,7 @@ class ArchFunctionHandler:
 
                     tool_calls.append(
                         {
-                            "id": f"call_{random.randint(1000, 10000)}",
+                            "id": f"call_{secrets.SystemRandom().randint(1000, 10000)}",
                             "type": "function",
                             "function": {
                                 "name": tool_content["name"],

@@ -1,11 +1,11 @@
 import json
 import hashlib
 import app.commons.constants as const
-import random
 from fastapi import Response
 from pydantic import BaseModel
 from app.commons.utilities import get_model_server_logger
 from typing import Any, Dict, List, Optional
+import secrets
 
 
 logger = get_model_server_logger()
@@ -108,7 +108,7 @@ async def chat_completion(req: ChatMessage, res: Response):
             # Engage pre-filling response if no tool call is indicated
             resp.close()
             logger.info("Tool call is not found! Engage pre filling")
-            prefill_content = random.choice(const.PREFILL_LIST)
+            prefill_content = secrets.choice(const.PREFILL_LIST)
             messages.append({"role": "assistant", "content": prefill_content})
 
             # Send a new completion request with the updated messages
