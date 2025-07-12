@@ -7,6 +7,7 @@ import psutil
 import tempfile
 import subprocess
 import logging
+from security import safe_command
 
 
 def get_version():
@@ -117,8 +118,7 @@ def kill_process(port=51000, wait=True, timeout=10):
         # Run the function to check and install lsof if necessary
         # Step 1: Run lsof command to get the process using the port
         lsof_command = f"lsof -n | grep {port} | grep -i LISTEN"
-        result = subprocess.run(
-            lsof_command, shell=True, capture_output=True, text=True
+        result = safe_command.run(subprocess.run, lsof_command, shell=True, capture_output=True, text=True
         )
 
         if result.returncode != 0:
@@ -135,15 +135,14 @@ def kill_process(port=51000, wait=True, timeout=10):
         # Step 3: Kill each process using its PID
         for pid in process_ids:
             print(f"Killing model server process with PID {pid}")
-            subprocess.run(f"kill {pid}", shell=True)
+            safe_command.run(subprocess.run, f"kill {pid}", shell=True)
 
             if wait:
                 # Step 4: Wait for the process to be killed by checking if it's still running
                 start_time = time.time()
 
                 while True:
-                    check_process = subprocess.run(
-                        f"ps -p {pid}", shell=True, capture_output=True, text=True
+                    check_process = safe_command.run(subprocess.run, f"ps -p {pid}", shell=True, capture_output=True, text=True
                     )
                     if check_process.returncode != 0:
                         print(f"Process {pid} has been killed.")
@@ -155,7 +154,7 @@ def kill_process(port=51000, wait=True, timeout=10):
                             f"Process {pid} did not terminate within {timeout} seconds."
                         )
                         print(f"Attempting to force kill process {pid}...")
-                        subprocess.run(f"kill -9 {pid}", shell=True)  # SIGKILL
+                        safe_command.run(subprocess.run, f"kill -9 {pid}", shell=True)  # SIGKILL
                         break
 
                     print(
