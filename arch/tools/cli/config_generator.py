@@ -28,7 +28,7 @@ def add_secret_key_to_llm_providers(config_yaml):
 
 
 def validate_and_render_schema():
-    env = Environment(loader=FileSystemLoader("./"))
+    env = Environment(loader=FileSystemLoader("./"), autoescape=True)
     template = env.get_template("envoy.template.yaml")
 
     try:
