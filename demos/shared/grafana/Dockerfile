@@ -1,6 +1,6 @@
-FROM grafana/grafana:latest
+FROM grafana/grafana:12.4.0-21611641766-ubuntu
 
-FROM grafana/grafana:latest
+FROM grafana/grafana:12.4.0-21611641766-ubuntu
 
 # Set environment variables
 ENV GF_SECURITY_ADMIN_USER=admin
